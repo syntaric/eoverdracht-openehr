@@ -1,0 +1,4 @@
+nl/syntaric/eoverdracht/interceptor/EOverdrachtInterceptor.class
+nl/syntaric/eoverdracht/interceptor/McsdRouting.class
+nl/syntaric/eoverdracht/interceptor/OpenFhirHttpClient.class
+nl/syntaric/eoverdracht/interceptor/EOverdrachtConfig.class

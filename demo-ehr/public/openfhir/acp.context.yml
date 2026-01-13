@@ -1,0 +1,20 @@
+grammar: FHIRConnect/v1.0.0
+type: context
+metadata:
+  name: "Advanced Care Planning"
+  version: 1.0.0
+spec:
+  system: FHIR
+  version: R4
+
+context:
+  profile:
+    url: "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+  template:
+    id: "ACP-DUTCH-2020"
+  archetypes:
+    - "openEHR-EHR-EVALUATION.advance_intervention_decisions.v1"
+    - "CLUSTER.practitioner_role_cc.v0"
+    - "openEHR-EHR-CLUSTER.practitioner_cc.v0"
+    - "openEHR-EHR-SECTION.adhoc.v1"
+  start: "openEHR-EHR-EVALUATION.advance_intervention_decisions.v1"

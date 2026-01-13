@@ -1,0 +1,165 @@
+version: '3.8'
+
+services:
+  # for mcsd
+  sender-knooppunt:
+    image: ghcr.io/nuts-foundation/nuts-knooppunt:main
+    ports:
+      - "9084:8080"
+      - "9085:8081"
+    volumes:
+      - ./knooppunt/knooppunt-sender.yml:/app/config/knooppunt.yml
+    networks:
+      - sender
+  # Shared MongoDB for FHIR servers and openFHIR
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - sender
+      - receiver
+
+  # Sender FHIR Server (Firely Server)
+  sender-fhir:
+    image: firely/server:latest
+    container_name: sender-fhir
+    ports:
+      - "8080:4080"
+    volumes:
+      - ./.secret/firely-license.json:/app/firely-license.json
+      - ./firely/sender-config/appsettings.json:/app/appsettings.json
+      - ./firely/sender-config/logsettings.json:/app/logsettings.json
+      - ./firely/plugins/:/app/plugins/
+    depends_on:
+      - mongodb
+    networks:
+      - sender
+      - receiver # because receiver will need to access it when fetching Workflow task
+
+  # Sender CDR (EHRbase)
+  sender-cdr-db:
+    image: ehrbase/ehrbase-v2-postgres:16.2
+    container_name: sender-cdr-db
+    environment:
+      - POSTGRES_USER=postgres
+      - PASSWORD=postgres
+      - EHRBASE_USER=ehrbase_restricted
+      - EHRBASE_PASSWORD=ehrbase_restricted
+      - EHRBASE_USER_ADMIN=ehrbase
+      - EHRBASE_PASSWORD_ADMIN=ehrbase
+    volumes:
+      - sender-cdr-db-data:/var/lib/postgresql/data
+    networks:
+      - sender
+
+  sender-cdr:
+    image: ehrbase/ehrbase:latest
+    container_name: sender-cdr
+    ports:
+      - "8081:8080"
+    environment:
+      - DB_URL=jdbc:postgresql://sender-cdr-db:5432/ehrbase
+      - DB_USER_ADMIN=ehrbase
+      - DB_PASS_ADMIN=ehrbase
+      - DB_USER=ehrbase_restricted
+      - DB_PASS=ehrbase_restricted
+      - SECURITY_AUTHTYPE=NONE
+      - ADMIN_API_ACTIVE=true
+    depends_on:
+      - sender-cdr-db
+    networks:
+      - sender
+      - receiver # because receiver will need to access it when fetching Composition
+
+  # Receiver FHIR Server (Firely Server)
+  receiver-fhir:
+    image: firely/server:latest
+    container_name: receiver-fhir
+    ports:
+      - "8082:4080"
+    volumes:
+      - ./.secret/firely-license.json:/app/firely-license.json
+      - ./firely/receiver-config/appsettings.json:/app/appsettings.json
+      - ./firely/receiver-config/logsettings.json:/app/logsettings.json
+      - ./firely/plugins/:/app/plugins/
+    depends_on:
+      - mongodb
+    networks:
+      - sender # because we need to access it when fetching Workflow task
+      - receiver
+
+
+  # for mcsd
+  receiver-knooppunt:
+    image: ghcr.io/nuts-foundation/nuts-knooppunt:main
+    ports:
+      - "9086:8080"
+      - "9087:8081"
+    volumes:
+      - ./knooppunt/knooppunt-receiver.yml:/app/config/knooppunt.yml
+    networks:
+      - receiver
+
+  # Receiver OpenFHIR
+  receiver-openfhir:
+    image: openfhir/openfhir:latest
+    container_name: receiver-openfhir
+    ports:
+      - "8083:8080"
+    environment:
+      - SPRING_DATA_MONGODB_URI=mongodb://admin:admin@mongodb:27017/openfhir?authSource=admin
+      - SPRING_DATA_MONGODB_DATABASE=openfhir
+      - DB_TYPE=mongo
+      - SERVER_ERROR_INCLUDE_STACKTRACE=never
+      - SERVER_ERROR_INCLUDE_MESSAGE=always
+      - SERVER_PORT=8080
+      - LICENSE=/app/openfhir-license.json
+      - BOOTSTRAP_DIR=/app/bootstrap
+      - BOOTSTRAP_RECURSIVELY_OPEN_DIRECTORIES=true
+    volumes:
+      - ./.secret/openfhir-license.json:/app/openfhir-license.json
+      - ./openfhir/:/app/bootstrap/
+    depends_on:
+      - mongodb
+    networks:
+      - receiver
+
+  demo-ehr:
+    build:
+      context: ./demo-ehr
+      dockerfile: Dockerfile
+    image: demo-ehr:latest
+    container_name: demo-ehr
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./demo-ehr/src:/app/src
+      - ./demo-ehr/public:/app/public
+    environment:
+      - CHOKIDAR_USEPOLLING=true  # For hot reload on some systems
+      - REACT_APP_SENDER_FHIR_BASE_URL=http://sender-fhir:4080
+      - REACT_APP_RECEIVER_FHIR_BASE_URL=http://receiver-fhir:4080
+      - REACT_APP_FHIR_MCSD_QUERY_BASE_URL=http://sender-fhir:4080
+      - REACT_APP_OPENEHR_BASE_URL=http://sender-cdr:8080
+    networks:
+      - sender
+      - receiver
+    stdin_open: true
+    tty: true
+
+networks:
+  sender:
+    driver: bridge
+  receiver:
+    driver: bridge
+
+volumes:
+  mongodb-data:
+  sender-cdr-db-data:

@@ -1,0 +1,12 @@
+mcsdadmin:
+  fhirbaseurl: http://receiver-fhir:4080
+
+#mcsd:
+#  query:
+#    fhirbaseurl: https://platform-md.alpha-06.parsek.net/vitaly-service/mcsd/fhir/query
+#  admin:
+#    - lrza:
+#        fhirbaseurl: https://knooppunt-test.nuts-services.nl/lrza/mcsd
+
+nuts:
+  enabled: false

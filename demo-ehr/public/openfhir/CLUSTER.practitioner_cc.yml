@@ -1,0 +1,102 @@
+id: "a1087e1d-9e96-4cbd-9bc6-24f8c71141a9"
+grammar: "FHIRConnect/v0.0.1"
+type: "model"
+metadata:
+  name: "openEHR-EHR-CLUSTER.practitioner_cc.v0"
+  version: "0.0.1a"
+spec:
+  system: "FHIR"
+  version: "R4"
+  openEhrConfig:
+    archetype: "openEHR-EHR-CLUSTER.practitioner_cc.v0"
+  fhirConfig:
+    structureDefinition: "http://hl7.org/fhir/StructureDefinition/Practitioner"
+    multiple: false
+preprocessor:
+  fhirConditions:
+    - targetRoot: "$resource"
+      targetAttribute: "meta.profile"
+      targetAttributes:
+        - "meta.profile"
+      operator: "one of"
+      criteria: "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner"
+      criterias:
+        - "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner"
+mappings:
+  - name: "meta"
+    with:
+      fhir: "$resource.meta"
+      openehr: "$archetype"
+    manual:
+      - name: "meta.profile"
+        fhir:
+          - value: "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner"
+            path: "profile"
+  - name: "name"
+    with:
+      fhir: "$resource.name"
+      openehr: "$archetype"
+    followedBy:
+      mappings:
+        - name: "given"
+          with:
+            fhir: "given"
+            openehr: "$archetype/items[openEHR-EHR-CLUSTER.person_name.v0, 'Name']/items[at0002]/items[at0003,\
+            \ 'Voornamen']"
+        - name: "family"
+          with:
+            fhir: "family"
+            openehr: "$archetype/items[openEHR-EHR-CLUSTER.person_name.v0, 'Name']/items[at0002]/items[at0005,\
+            \ 'Achternaam']"
+  - name: "contact"
+    with:
+      fhir: "$resource.telecom"
+      openehr: "$archetype"
+    fhirCondition:
+      targetRoot: "$resource.telecom"
+      targetAttribute: "system"
+      targetAttributes:
+        - "system"
+      operator: "one of"
+      criteria: "phone"
+      criterias:
+        - "phone"
+    followedBy:
+      mappings:
+        - name: "telecomValue"
+          with:
+            fhir: "value"
+            openehr: "$archetype/items[openEHR-EHR-CLUSTER.telecom_cc.v0, 'Contactgegevens\
+            \ (2)']/items[at0002]"
+        - name: "manuals"
+          with:
+            fhir: "$fhirRoot"
+          manual:
+            - name: "coding"
+              fhir:
+                - value: "phone"
+                  path: "system"
+                - value: "work"
+                  path: "use"
+  - name: "address"
+    with:
+      fhir: "$resource.address"
+      openehr: "$archetype"
+    followedBy:
+      mappings:
+        - name: "line"
+          with:
+            fhir: "line"
+            openehr: "$archetype/items[openEHR-EHR-CLUSTER.address.v1, 'Address (2)']/items[at0001]"
+        - name: "city"
+          with:
+            fhir: "city"
+            openehr: "$archetype/items[openEHR-EHR-CLUSTER.address.v1, 'Address (2)']/items[at0002]"
+        - name: "country"
+          with:
+            fhir: "country"
+            openehr: "$archetype/items[openEHR-EHR-CLUSTER.address.v1, 'Address (2)']/items[at0003]"
+        - name: "postal"
+          with:
+            fhir: "postalCode"
+            openehr: "$archetype/items[openEHR-EHR-CLUSTER.address.v1, 'Address (2)']/items[at0005]"

@@ -1,0 +1,91 @@
+id: "b7f2c2e8-a59a-4fb9-a137-76a2d365c77a"
+grammar: "FHIRConnect/v0.0.1"
+type: "model"
+metadata:
+  name: "CLUSTER.practitioner_role_cc.v0"
+  version: "0.0.1a"
+spec:
+  system: "FHIR"
+  version: "R4"
+  openEhrConfig:
+    archetype: "openEHR-EHR-CLUSTER.practitioner_role_cc.v0"
+  fhirConfig:
+    structureDefinition: "http://hl7.org/fhir/StructureDefinition/PractitionerRole"
+    multiple: false
+preprocessor:
+  fhirConditions:
+    - targetRoot: "$resource"
+      targetAttribute: "meta.profile"
+      targetAttributes:
+        - "meta.profile"
+      operator: "one of"
+      criteria: "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-PractitionerRole"
+      criterias:
+        - "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-PractitionerRole"
+mappings:
+  - name: "meta"
+    with:
+      fhir: "$resource.meta"
+      openehr: "$archetype"
+    manual:
+      - name: "meta.profile"
+        fhir:
+          - value: "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-PractitionerRole"
+            path: "profile"
+  - name: "specialty"
+    with:
+      fhir: "$resource.specialty.coding"
+      openehr: "$archetype"
+    followedBy:
+      mappings:
+        - name: "specialtyCode"
+          with:
+            fhir: "code"
+            openehr: "items[at0008]"
+        - name: "system"
+          with:
+            fhir: "system"
+          manual:
+            - name: "systemManual"
+              fhir:
+                - value: "urn:oid:2.16.840.1.113883.2.4.4.30.12"
+                  path: "$fhirRoot"
+  - name: "location"
+    with:
+      fhir: "$resource.location.as(Reference).display"
+      openehr: "$archetype/items[at0009]"
+  - name: "practitioner"
+    with:
+      fhir: "$resource.practitioner.as(Reference)"
+      openehr: "$reference"
+    reference:
+      resourceType: "Practitioner"
+      mappings:
+        - name: "Practitioner"
+          with:
+            fhir: "$fhirRoot"
+            openehr: "$composition/context/other_context[at0001]/items[openEHR-EHR-CLUSTER.care_team.v0,\
+          \ 'Gesprek gevoerd door']/items[at0021]/items[openEHR-EHR-CLUSTER.practitioner_cc.v0]"
+          slotArchetype: "openEHR-EHR-CLUSTER.practitioner_cc.v0"
+  - name: "organisation"
+    with:
+      fhir: "$resource.organization.as(Reference)"
+      openehr: "$reference"
+    reference:
+      resourceType: "Organization"
+      mappings:
+        - name: "Organization"
+          with:
+            fhir: "$fhirRoot"
+            openehr: "$composition/context/other_context[at0001]/items[openEHR-EHR-CLUSTER.care_team.v0,\
+          \ 'Gesprek gevoerd door']/items[openEHR-EHR-CLUSTER.organisation.v1]"
+          followedBy:
+            mappings:
+              - name: "orgName"
+                with:
+                  fhir: "name"
+                  openehr: "items[at0001]"
+  - name: "healthcareService"
+    with:
+      fhir: "$resource.healthcareService.as(Reference).display"
+      openehr: "$archetype/items[at0010]"

@@ -1,0 +1,3757 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "5.1",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://fhir.nl/fhir/NamingSystem/bsn",
+            "value": "999910267"
+          }
+        ],
+        "name": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
+                "valueCode": "NL1"
+              }
+            ],
+            "use": "official",
+            "text": "XXX_Mulderen",
+            "family": "XXX_Mulderen",
+            "given": [
+              "E."
+            ],
+            "_given": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "IN"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-Comment",
+                "valueString": "Tussen 9 en 17"
+              }
+            ],
+            "system": "phone",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                        "code": "MC",
+                        "display": "Mobile Phone"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "06-11112222",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                        "code": "HP",
+                        "display": "Primary Home"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "e.xxx_mulderen@test.test.nl",
+            "use": "home"
+          }
+        ],
+        "gender": "female",
+        "_gender": {
+          "extension": [
+            {
+              "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+                    "code": "F",
+                    "display": "female"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "birthDate": "1954-07-25",
+        "deceasedBoolean": false,
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-AddressInformation.AddressType",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                      "code": "PHYS",
+                      "display": "Physical"
+                    }
+                  ]
+                }
+              }
+            ],
+            "use": "home",
+            "type": "both",
+            "line": [
+              "Knolweg 1001"
+            ],
+            "_line": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName",
+                    "valueString": "Knolweg"
+                  },
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber",
+                    "valueString": "1001"
+                  }
+                ]
+              }
+            ],
+            "city": "Enschede",
+            "postalCode": "9999XX",
+            "country": "Netherlands",
+            "_country": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:iso:std:iso:3166",
+                        "version": "2020-10-26T00:00:00",
+                        "code": "NL",
+                        "display": "Netherlands"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "multipleBirthBoolean": false
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "5.2",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://fhir.nl/fhir/NamingSystem/bsn",
+            "value": "999910255"
+          }
+        ],
+        "name": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
+                "valueCode": "NL1"
+              }
+            ],
+            "use": "official",
+            "text": "XXX_Weele",
+            "family": "XXX_Weele",
+            "given": [
+              "H.",
+              "Hendrik"
+            ],
+            "_given": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "IN"
+                  }
+                ]
+              },
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "BR"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "usual",
+            "given": [
+              "Hendrik"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-Comment",
+                "valueString": "Tussen 9 en 17"
+              }
+            ],
+            "system": "phone",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                        "code": "MC",
+                        "display": "Mobile Phone"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "06-22223333",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                        "code": "HP",
+                        "display": "Primary Home"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "Hendrik.XXX_Weele@test.test.nl",
+            "use": "home"
+          }
+        ],
+        "gender": "male",
+        "_gender": {
+          "extension": [
+            {
+              "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+                    "code": "M",
+                    "display": "male"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "birthDate": "1954-07-25",
+        "deceasedBoolean": false,
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-AddressInformation.AddressType",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                      "code": "PHYS",
+                      "display": "Physical"
+                    }
+                  ]
+                }
+              }
+            ],
+            "use": "home",
+            "type": "both",
+            "line": [
+              "Knolweg 1000"
+            ],
+            "_line": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName",
+                    "valueString": "Knolweg"
+                  },
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber",
+                    "valueString": "1000"
+                  }
+                ]
+              }
+            ],
+            "city": "Enschede",
+            "postalCode": "9999XA",
+            "country": "Netherlands",
+            "_country": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:iso:std:iso:3166",
+                        "version": "2020-10-26T00:00:00",
+                        "code": "NL",
+                        "display": "Netherlands"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "multipleBirthBoolean": false
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "5.3",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://fhir.nl/fhir/NamingSystem/bsn",
+            "value": "999910243"
+          }
+        ],
+        "name": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
+                "valueCode": "NL2"
+              }
+            ],
+            "use": "official",
+            "text": "Rinsma",
+            "family": "Rinsma",
+            "_family": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/humanname-own-name",
+                  "valueString": "Annet"
+                },
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/humanname-partner-name",
+                  "valueString": "XXX_Poldermans"
+                }
+              ]
+            },
+            "given": [
+              "A",
+              "Annet"
+            ],
+            "_given": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "IN"
+                  }
+                ]
+              },
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "BR"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "usual",
+            "given": [
+              "Annet"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-Comment",
+                "valueString": "Tussen 9 en 17"
+              }
+            ],
+            "system": "phone",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.22.1",
+                        "code": "LL",
+                        "display": "Land Line"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "053-9876543",
+            "use": "work"
+          }
+        ],
+        "gender": "female",
+        "_gender": {
+          "extension": [
+            {
+              "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+                    "code": "F",
+                    "display": "female"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "birthDate": "1954-07-25",
+        "deceasedBoolean": false,
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-AddressInformation.AddressType",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                      "code": "PHYS",
+                      "display": "Physical"
+                    }
+                  ]
+                }
+              }
+            ],
+            "use": "home",
+            "type": "both",
+            "line": [
+              "Knolweg 1003"
+            ],
+            "_line": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName",
+                    "valueString": "Knolweg"
+                  },
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber",
+                    "valueString": "1003"
+                  }
+                ]
+              }
+            ],
+            "city": "Enschede",
+            "postalCode": "9999ZA",
+            "country": "Netherlands",
+            "_country": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:iso:std:iso:3166",
+                        "version": "2020-10-26T00:00:00",
+                        "code": "NL",
+                        "display": "Netherlands"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "multipleBirthBoolean": false
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "5.4",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://fhir.nl/fhir/NamingSystem/bsn",
+            "value": "999910231"
+          }
+        ],
+        "name": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
+                "valueCode": "NL1"
+              }
+            ],
+            "use": "official",
+            "text": "XXX_Reitsema",
+            "family": "XXX_Reitsema",
+            "given": [
+              "G",
+              "Gert"
+            ],
+            "_given": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "IN"
+                  }
+                ]
+              },
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "CL"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "usual",
+            "given": [
+              "Gerrit"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-Comment",
+                "valueString": "Tussen 9 en 17"
+              }
+            ],
+            "system": "phone",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                        "code": "MC",
+                        "display": "Mobile Phone"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "06-98765432",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                        "code": "HP",
+                        "display": "Primary Home"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "gerrit.xxx_reitsema@reitsema.test.nl",
+            "use": "home"
+          }
+        ],
+        "gender": "male",
+        "_gender": {
+          "extension": [
+            {
+              "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+                    "code": "M",
+                    "display": "male"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "birthDate": "1954-07-25",
+        "deceasedBoolean": false,
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-AddressInformation.AddressType",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                      "code": "PHYS",
+                      "display": "Physical"
+                    }
+                  ]
+                }
+              }
+            ],
+            "use": "home",
+            "type": "both",
+            "line": [
+              "Knolweg Knolweg"
+            ],
+            "_line": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName",
+                    "valueString": "Knolweg"
+                  },
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber",
+                    "valueString": "1002"
+                  }
+                ]
+              }
+            ],
+            "city": "Enschede",
+            "postalCode": "9999ZZ",
+            "country": "Netherlands",
+            "_country": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:iso:std:iso:3166",
+                        "version": "2020-10-26T00:00:00",
+                        "code": "NL",
+                        "display": "Netherlands"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "multipleBirthBoolean": false
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "5.5",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://fhir.nl/fhir/NamingSystem/bsn",
+            "value": "999910218"
+          }
+        ],
+        "name": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
+                "valueCode": "NL1"
+              }
+            ],
+            "use": "official",
+            "text": "XXX_Teulingen",
+            "family": "XXX_Teulingen",
+            "given": [
+              "T.",
+              "Thea"
+            ],
+            "_given": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "IN"
+                  }
+                ]
+              },
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "CL"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "usual",
+            "given": [
+              "Theodora"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-Comment",
+                "valueString": "Tussen 9 en 17"
+              }
+            ],
+            "system": "phone",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.22.1",
+                        "code": "LL",
+                        "display": "Land Line"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "053-5432109",
+            "use": "work"
+          }
+        ],
+        "gender": "female",
+        "_gender": {
+          "extension": [
+            {
+              "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+                    "code": "F",
+                    "display": "female"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "birthDate": "1954-07-25",
+        "deceasedBoolean": false,
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://nictiz.nl/fhir/StructureDefinition/ext-AddressInformation.AddressType",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                      "code": "PHYS",
+                      "display": "Physical"
+                    }
+                  ]
+                }
+              }
+            ],
+            "use": "home",
+            "type": "both",
+            "line": [
+              "Knolweg 1001"
+            ],
+            "_line": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName",
+                    "valueString": "Knolweg"
+                  },
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber",
+                    "valueString": "1001"
+                  }
+                ]
+              }
+            ],
+            "city": "Enschede",
+            "postalCode": "9999XX",
+            "country": "Netherlands",
+            "_country": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:iso:std:iso:3166",
+                        "version": "2020-10-26T00:00:00",
+                        "code": "NL",
+                        "display": "Netherlands"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "multipleBirthBoolean": false
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.1",
+          "type": "Patient"
+        },
+        "dateTime": "2024-05-05",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.1",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "305351004",
+                  "display": "opname op intensive care"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.2",
+          "type": "Patient"
+        },
+        "dateTime": "2024-05-05",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.2",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "89666000",
+                  "display": "cardiopulmonale resuscitatie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.2",
+          "type": "Patient"
+        },
+        "dateTime": "2024-05-05",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.2",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "40617009",
+                  "display": "kunstmatige beademing"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.2",
+          "type": "Patient"
+        },
+        "dateTime": "2024-05-05",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.2",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "116762002",
+                  "display": "toediening van bloedproduct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.2",
+          "type": "Patient"
+        },
+        "dateTime": "2024-05-05",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.2",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "281789004",
+                  "display": "antibiotische therapie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "modifierExtension": [
+          {
+            "url": "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.SpecificationOther",
+            "valueString": "Alleen als de patiënt een kans heeft om weer uit het ziekenhuis te komen, anders hoeft het niet meer voor meneer"
+          }
+        ],
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.2",
+          "type": "Patient"
+        },
+        "dateTime": "2024-05-05",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.2",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "32485007",
+                  "display": "opname in ziekenhuis"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "modifierExtension": [
+          {
+            "url": "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.SpecificationOther",
+            "valueString": "Dialyse in ziekenhuis niet uitvoeren"
+          }
+        ],
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.2",
+          "type": "Patient"
+        },
+        "dateTime": "2024-05-05",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.2",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                  "code": "OTH",
+                  "display": "Other"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.3",
+          "type": "Patient"
+        },
+        "dateTime": "2025-01-02",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.3",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "305351004",
+                  "display": "opname op intensive care"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.3",
+          "type": "Patient"
+        },
+        "dateTime": "2025-01-02",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.3",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "89666000",
+                  "display": "cardiopulmonale resuscitatie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "modifierExtension": [
+          {
+            "url": "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.SpecificationOther",
+            "valueString": "Kortdurend bij een omkeerbare oorzaak (zoals longontsteking), niet bij chronisch respiratoir falen of bij progressieve neurologische aandoening."
+          }
+        ],
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.3",
+          "type": "Patient"
+        },
+        "dateTime": "2025-08-29",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.3",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "40617009",
+                  "display": "kunstmatige beademing"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.3",
+          "type": "Patient"
+        },
+        "dateTime": "2025-08-29",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.3",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "32485007",
+                  "display": "opname in ziekenhuis"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.3",
+          "type": "Patient"
+        },
+        "dateTime": "2025-08-29",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.3",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                  "code": "OTH",
+                  "display": "Other"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-05-20",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "extension": [
+            {
+              "url": "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.ReasonForEnding",
+              "valueString": "Keuze herzien"
+            }
+          ],
+          "period": {
+            "end": "2025-07-01"
+          },
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "305351004",
+                  "display": "opname op intensive care"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-04-25",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "period": {
+            "end": "2025-07-01"
+          },
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "89666000",
+                  "display": "cardiopulmonale resuscitatie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-05-20",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "40617009",
+                  "display": "kunstmatige beademing"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-05-20",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "116762002",
+                  "display": "toediening van bloedproduct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-04-25",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "281789004",
+                  "display": "antibiotische therapie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-04-25",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "extension": [
+            {
+              "url": "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.ReasonForEnding",
+              "valueString": "Keuze herzien"
+            }
+          ],
+          "period": {
+            "end": "2025-07-01"
+          },
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "32485007",
+                  "display": "opname in ziekenhuis"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-07-01",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "305351004",
+                  "display": "opname op intensive care"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "modifierExtension": [
+          {
+            "url": "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.SpecificationOther",
+            "valueString": "Alleen bij een witnessed arrest met directe oorzaak (zoals hartritmestoornis), niet bij progressieve achteruitgang of terminale fase"
+          }
+        ],
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-07-01",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "89666000",
+                  "display": "cardiopulmonale resuscitatie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.4",
+          "type": "Patient"
+        },
+        "dateTime": "2025-07-01",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.4",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "32485007",
+                  "display": "opname in ziekenhuis"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.5",
+          "type": "Patient"
+        },
+        "dateTime": "2021-04-15",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.5",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "305351004",
+                  "display": "opname op intensive care"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.5",
+          "type": "Patient"
+        },
+        "dateTime": "2021-04-15",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.5",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "89666000",
+                  "display": "cardiopulmonale resuscitatie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.5",
+          "type": "Patient"
+        },
+        "dateTime": "2021-04-15",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.5",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "40617009",
+                  "display": "kunstmatige beademing"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.5",
+          "type": "Patient"
+        },
+        "dateTime": "2021-04-15",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.5",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "116762002",
+                  "display": "toediening van bloedproduct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "modifierExtension": [
+          {
+            "url": "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.SpecificationOther",
+            "valueString": "Alleen bij acute bloeding of bij correctie van ernstige bloedarmoede met klachten, niet bij chronische anemie zonder klachten."
+          }
+        ],
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.5",
+          "type": "Patient"
+        },
+        "dateTime": "2025-08-04",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.5",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "116762002",
+                  "display": "toediening van bloedproduct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.5",
+          "type": "Patient"
+        },
+        "dateTime": "2021-04-15",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "deny",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.5",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "281789004",
+                  "display": "antibiotische therapie"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Consent",
+        "meta": {
+          "profile": [
+            "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+          ]
+        },
+        "text": {
+          "status": "extensions",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">generate narrative</div>"
+        },
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment",
+              "display": "Treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "129125009",
+                "display": "verrichting met expliciete context"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "#5.5",
+          "type": "Patient"
+        },
+        "dateTime": "2021-04-15",
+        "policy": [
+          {
+            "uri": "https://wetten.overheid.nl/"
+          }
+        ],
+        "provision": {
+          "type": "permit",
+          "actor": [
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#5.5",
+                "type": "Patient"
+              }
+            },
+            {
+              "role": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "code": "CONSENTER",
+                    "display": "consenter"
+                  }
+                ]
+              },
+              "reference": {
+                "reference": "#PractitionerRole",
+                "type": "PractitionerRole"
+              }
+            }
+          ],
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "32485007",
+                  "display": "opname in ziekenhuis"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "fullUrl": "PractitionerRole",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "meta": {
+          "profile": [
+            "https://fhir.iknl.nl/fhir/StructureDefinition/ACP-HealthProfessional-PractitionerRole"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "RI",
+                  "display": "Resource identifier"
+                }
+              ]
+            },
+            "system": "https://acme.com/fhir/NamingSystem/resource-business-identifier",
+            "value": "1234567890123456"
+          }
+        ],
+        "practitioner": {
+          "reference": "#Practitioner",
+          "type": "Practitioner"
+        },
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "urn:oid:2.16.840.1.113883.2.4.6.7",
+                "version": "2020-10-23T00:00:00",
+                "code": "0100",
+                "display": "Huisartsen, niet nader gespecificeerd"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "Practitioner",
+      "resource": {
+        "name": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
+                "valueCode": "NL1"
+              }
+            ],
+            "given": [
+              "D.",
+              "Desirée"
+            ],
+            "_given": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "IN"
+                  }
+                ]
+              },
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+                    "valueCode": "BR"
+                  }
+                ]
+              }
+            ],
+            "family": "Wolters"
+          }
+        ],
+        "active": true,
+        "telecom": [
+          {
+            "system": "phone",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.22.1",
+                        "code": "LL",
+                        "display": "Land Line"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "053-1112223",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "_system": {
+              "extension": [
+                {
+                  "url": "http://nictiz.nl/fhir/StructureDefinition/ext-CodeSpecification",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+                        "code": "HP",
+                        "display": "Primary Home"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "value": "d.wolters@zorghuis.test.nl",
+            "use": "home"
+          }
+        ],
+        "identifier": [
+          {
+            "value": "12345678901",
+            "system": "http://fhir.nl/fhir/NamingSystem/agb-z"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "https://fhir.iknl.nl/fhir/StructureDefinition/ACP-HealthProfessional-Practitioner"
+          ]
+        },
+        "resourceType": "Practitioner"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    }
+  ]
+}

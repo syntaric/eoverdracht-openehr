@@ -1,0 +1,13 @@
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/bin/Debug/net8.0/EOverdrachtPlugin.deps.json
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/bin/Debug/net8.0/EOverdrachtPlugin.dll
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/bin/Debug/net8.0/EOverdrachtPlugin.pdb
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.csproj.AssemblyReference.cache
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.GeneratedMSBuildEditorConfig.editorconfig
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.AssemblyInfoInputs.cache
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.AssemblyInfo.cs
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.csproj.CoreCompileInputs.cache
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.sourcelink.json
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.dll
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/refint/EOverdrachtPlugin.dll
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/EOverdrachtPlugin.pdb
+/home/gandrejc/development/SYNTARIC/eoverdracht-openehr/firely/eoverdracht-plugin/obj/Debug/net8.0/ref/EOverdrachtPlugin.dll

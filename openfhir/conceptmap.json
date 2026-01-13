@@ -1,0 +1,97 @@
+{
+  "resourceType": "ConceptMap",
+  "url": "http://hl7.org/fhir/ConceptMap/pzp",
+  "description": "Pzp",
+  "group": [
+    {
+      "source": "http://snomed.info/sct",
+      "target": "BehandelingCodelijst",
+      "element": [
+        {
+          "code": "*",
+          "target": [
+            {
+              "code": "*",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "BehandelingCodelijst",
+      "target": "http://snomed.info/sct",
+      "element": [
+        {
+          "code": "*",
+          "target": [
+            {
+              "code": "*",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+      "target": "RelatieCodelijst",
+      "element": [
+        {
+          "code": "*",
+          "target": [
+            {
+              "code": "*",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RelatieCodelijst",
+      "target": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+      "element": [
+        {
+          "code": "*",
+          "target": [
+            {
+              "code": "*",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "urn:oid:2.16.840.1.113883.2.4.3.11.22.472",
+      "target": "RolCodelijst",
+      "element": [
+        {
+          "code": "*",
+          "target": [
+            {
+              "code": "*",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RolCodelijst",
+      "target": "urn:oid:2.16.840.1.113883.2.4.3.11.22.472",
+      "element": [
+        {
+          "code": "*",
+          "target": [
+            {
+              "code": "*",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

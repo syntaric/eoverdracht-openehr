@@ -1,0 +1,317 @@
+id: "cdd644f6-0c64-46a1-b0f1-ef7812d3a68f"
+grammar: "FHIRConnect/v1.0.0"
+type: "model"
+metadata:
+  name: "openEHR-EHR-EVALUATION.advance_intervention_decisions.v1"
+  version: "0.0.1-alpha"
+spec:
+  system: "FHIR"
+  version: "R4"
+  openEhrConfig:
+    archetype: "openEHR-EHR-EVALUATION.advance_intervention_decisions.v1"
+  fhirConfig:
+    structureDefinition: "http://hl7.org/fhir/StructureDefinition/Consent"
+    multiple: true
+mappings:
+  - name: "provision"
+    with:
+      fhir: "$resource.provision"
+      openehr: "$archetype"
+    followedBy:
+      mappings:
+        - name: "actor"
+          with:
+            fhir: "actor"
+            openehr: "$openehrRoot"
+          fhirCondition:
+            targetRoot: "actor"
+            targetAttribute: "reference.type"
+            targetAttributes:
+              - "reference.type"
+            operator: "one of"
+            criteria: "PractitionerRole"
+            criterias:
+              - "PractitionerRole"
+          followedBy:
+            mappings:
+              - name: "role"
+                with:
+                  fhir: "role.coding"
+                unidirectional: "openehr->fhir"
+                manual:
+                  - name: "coding"
+                    fhir:
+                      - value: "CONSENTER"
+                        path: "code"
+                      - value: "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+                        path: "system"
+                      - value: "consenter role"
+                        path: "display"
+              - name: "reference"
+                with:
+                  fhir: "reference"
+                  openehr: "$reference"
+                followedBy:
+                  mappings:
+                    - name: "type"
+                      with:
+                        fhir: "$fhirRoot"
+                      manual:
+                        - name: "coding"
+                          fhir:
+                            - value: "PractitionerRole"
+                              path: "type"
+                reference:
+                  resourceType: "PractitionerRole"
+                  mappings:
+                    - name: "PractitionerRoleReference"
+                      with:
+                        fhir: "$fhirRoot"
+                        openehr: "$composition/context/other_context[at0001]/items[openEHR-EHR-CLUSTER.care_team.v0,\
+                  \ 'Gesprek gevoerd door']/items[at0021]/items[openEHR-EHR-CLUSTER.practitioner_cc.v0]/items[openEHR-EHR-CLUSTER.practitioner_role_cc.v0]"
+                      slotArchetype: "CLUSTER.practitioner_role_cc.v0"
+        - name: "actorRelatedPerson"
+          with:
+            fhir: "actor"
+            openehr: "$openehrRoot"
+          fhirCondition:
+            targetRoot: "actor"
+            targetAttribute: "reference.type"
+            targetAttributes:
+              - "reference.type"
+            operator: "one of"
+            criteria: "RelatedPerson"
+            criterias:
+              - "RelatedPerson"
+          followedBy:
+            mappings:
+              - name: "role"
+                with:
+                  fhir: "role.coding"
+                unidirectional: "openehr->fhir"
+                manual:
+                  - name: "coding"
+                    fhir:
+                      - value: "CONSENTER"
+                        path: "code"
+                      - value: "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+                        path: "system"
+                      - value: "consenter related person"
+                        path: "display"
+              - name: "reference"
+                with:
+                  fhir: "reference"
+                  openehr: "$reference"
+                followedBy:
+                  mappings:
+                    - name: "type"
+                      with:
+                        fhir: "$fhirRoot"
+                      manual:
+                        - name: "coding"
+                          fhir:
+                            - value: "RelatedPerson"
+                              path: "type"
+                reference:
+                  resourceType: "RelatedPerson"
+                  mappings:
+                    - name: "RelatedPersonReference"
+                      with:
+                        fhir: "$fhirRoot"
+                        openehr: "$composition/context/other_context[at0001]/items[openEHR-EHR-CLUSTER.contact_cc.v0,\
+                  \ 'Wettelijk vertegenwoordiger (contactpersoon)']"
+                      followedBy:
+                        mappings:
+                          - name: "name"
+                            with:
+                              fhir: "name"
+                              openehr: "items[openEHR-EHR-CLUSTER.person_name.v0]/items[at0002]"
+                            followedBy:
+                              mappings:
+                                - name: "family"
+                                  with:
+                                    fhir: "family"
+                                    openehr: "items[at0005, 'Achternaam']"
+                                - name: "given"
+                                  with:
+                                    fhir: "given"
+                                    openehr: "items[at0003, 'Voornamen']"
+                          - name: "relationship"
+                            with:
+                              fhir: "relationship.coding"
+                              openehr: "items[at0001]"
+                            fhirCondition:
+                              targetRoot: "relationship"
+                              targetAttribute: "coding.system"
+                              targetAttributes:
+                                - "coding.system"
+                              operator: "one of"
+                              criteria: "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+                              criterias:
+                                - "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+                            terminology:
+                              type: "local"
+                              conceptmap: "http://hl7.org/fhir/ConceptMap/pzp"
+                          - name: "rol"
+                            with:
+                              fhir: "relationship.coding"
+                              openehr: "items[at0013]"
+                            fhirCondition:
+                              targetRoot: "relationship"
+                              targetAttribute: "coding.system"
+                              targetAttributes:
+                                - "coding.system"
+                              operator: "one of"
+                              criteria: "urn:oid:2.16.840.1.113883.2.4.3.11.22.472"
+                              criterias:
+                                - "urn:oid:2.16.840.1.113883.2.4.3.11.22.472"
+                            terminology:
+                              type: "local"
+                              conceptmap: "http://hl7.org/fhir/ConceptMap/pzp"
+                          - name: "contact"
+                            with:
+                              fhir: "telecom"
+                              openehr: "$openehrRoot"
+                            followedBy:
+                              mappings:
+                                - name: "telecomValue"
+                                  with:
+                                    fhir: "value"
+                                    openehr: "items[openEHR-EHR-CLUSTER.telecom_cc.v0, 'Contactgegevens']/items[at0002]"
+                          - name: "address"
+                            with:
+                              fhir: "address"
+                              openehr: "items[openEHR-EHR-CLUSTER.address.v1]"
+                            followedBy:
+                              mappings:
+                                - name: "line"
+                                  with:
+                                    fhir: "line"
+                                    openehr: "items[at0001]"
+                                - name: "city"
+                                  with:
+                                    fhir: "city"
+                                    openehr: "items[at0002]"
+                                - name: "country"
+                                  with:
+                                    fhir: "country"
+                                    openehr: "items[at0003]"
+                                - name: "postal"
+                                  with:
+                                    fhir: "postalCode"
+                                    openehr: "items[at0005]"
+        - name: "code"
+          with:
+            fhir: "code"
+            openehr: "data[at0001]/items[at0014]/items[at0015]"
+          terminology:
+            type: "local"
+            conceptmap: "http://hl7.org/fhir/ConceptMap/pzp"
+        - name: "ended"
+          with:
+            fhir: "period.end"
+            openehr: "protocol[at0045]/items[at0048]"
+        - name: "type"
+          with:
+            fhir: "type"
+            openehr: "data[at0001]/items[at0014]/items[at0034]"
+          terminology:
+            type: "inline"
+            mappings:
+              - openehr:
+                  system: "local"
+                  code: "at0035"
+                fhir:
+                  code: "permit"
+              - openehr:
+                  system: "local"
+                  code: "at0037"
+                fhir:
+                  code: "deny"
+  - name: "meta"
+    with:
+      fhir: "$resource.meta"
+      openehr: "$archetype"
+    manual:
+      - name: "profile"
+        fhir:
+          - value: "http://nictiz.nl/fhir/StructureDefinition/nl-core-TreatmentDirective2"
+            path: "profile"
+  - name: "active"
+    with:
+      fhir: "$resource"
+      openehr: "$archetype"
+    manual:
+      - name: "status"
+        fhir:
+          - value: "active"
+            path: "status"
+  - name: "scope"
+    with:
+      fhir: "$resource.scope.coding"
+      openehr: "$archetype"
+    manual:
+      - name: "system"
+        fhir:
+          - value: "http://terminology.hl7.org/CodeSystem/consentscope"
+            path: "system"
+      - name: "code"
+        fhir:
+          - value: "treatment"
+            path: "code"
+      - name: "display"
+        fhir:
+          - value: "Treatment"
+            path: "display"
+  - name: "policy"
+    with:
+      fhir: "$resource.policy"
+      openehr: "$archetype"
+    manual:
+      - name: "uri"
+        fhir:
+          - value: "https://wetten.overheid.nl/"
+            path: "uri"
+  - name: "consentCategory"
+    with:
+      fhir: "$resource.category.coding"
+      openehr: "$archetype"
+    manual:
+      - name: "category"
+        fhir:
+          - value: "http://snomed.info/sct"
+            path: "system"
+          - value: "129125009"
+            path: "code"
+          - value: "verrichting met expliciete context"
+            path: "display"
+  - name: "dateTime"
+    with:
+      fhir: "$resource.dateTime"
+      openehr: "$archetype/protocol[at0045]/items[at0046]"
+  - name: "comment"
+    with:
+      fhir: "$resource.extension"
+      openehr: "$archetype/data[at0001]/items[at0014]/items[at0040]"
+    fhirCondition:
+      targetRoot: "$resource.extension"
+      targetAttribute: "url"
+      targetAttributes:
+        - "url"
+      operator: "one of"
+      criteria: "http://nictiz.nl/fhir/StructureDefinition/ext-Comment"
+      criterias:
+        - "http://nictiz.nl/fhir/StructureDefinition/ext-Comment"
+  - name: "other"
+    with:
+      fhir: "$resource.modifierExtension"
+      openehr: "$archetype/data[at0001]/items[at0008]"
+    fhirCondition:
+      targetRoot: "$resource.modifierExtension"
+      targetAttribute: "url"
+      targetAttributes:
+        - "url"
+      operator: "one of"
+      criteria: "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.SpecificationOther"
+      criterias:
+        - "http://nictiz.nl/fhir/StructureDefinition/ext-TreatmentDirective2.SpecificationOther"

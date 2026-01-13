@@ -1,0 +1,212 @@
+version: '3.8'
+
+services:
+  # for mcsd
+  sender-knooppunt:
+    image: ghcr.io/nuts-foundation/nuts-knooppunt:main
+    ports:
+      - "9084:8080"
+      - "9085:8081"
+    volumes:
+      - ./knooppunt/knooppunt-sender.yml:/app/config/knooppunt.yml
+    networks:
+      - sender
+
+  # PostgreSQL for HAPI FHIR servers
+  hapi-postgres:
+    image: postgres:15-alpine
+    container_name: hapi-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=hapi
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+    volumes:
+      - hapi-postgres-data:/var/lib/postgresql/data
+    networks:
+      - sender
+      - receiver
+
+  # Shared MongoDB for openFHIR
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - sender
+      - receiver
+
+  # Sender FHIR Server (HAPI FHIR)
+  sender-fhir:
+    image: hapiproject/hapi:latest
+    container_name: sender-fhir
+    ports:
+      - "8080:8080"
+    environment:
+      - spring.datasource.url=jdbc:postgresql://hapi-postgres:5432/hapi
+      - spring.datasource.username=admin
+      - spring.datasource.password=admin
+      - spring.datasource.driverClassName=org.postgresql.Driver
+      - spring.jpa.properties.hibernate.dialect=ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgres94Dialect
+      - hapi.fhir.server_address=http://sender-fhir:8080/fhir
+      - hapi.fhir.fhir_version=R4
+      - hapi.fhir.subscription.resthook_enabled=true
+      - hapi.fhir.subscription.websocket_enabled=false
+      - hapi.fhir.subscription.email_enabled=false
+      - hapi.fhir.allow_multiple_delete=true
+      - hapi.fhir.allow_external_references=true
+      - hapi.fhir.allow_cascading_deletes=true
+      - hapi.fhir.narrative_enabled=true
+      - hapi.fhir.mdm_enabled=false
+      - hapi.fhir.cors.allowed_origin=*
+      - hapi.fhir.auto_create_placeholder_reference_targets=true
+      - hapi.fhir.cr_enabled=false
+      - hapi.fhir.openapi_enabled=true
+    depends_on:
+      - hapi-postgres
+    networks:
+      - sender
+      - receiver # because receiver will need to access it when fetching Workflow task
+
+  # Sender CDR (EHRbase)
+  sender-cdr-db:
+    image: ehrbase/ehrbase-v2-postgres:16.2
+    container_name: sender-cdr-db
+    environment:
+      - POSTGRES_USER=postgres
+      - PASSWORD=postgres
+      - EHRBASE_USER=ehrbase_restricted
+      - EHRBASE_PASSWORD=ehrbase_restricted
+      - EHRBASE_USER_ADMIN=ehrbase
+      - EHRBASE_PASSWORD_ADMIN=ehrbase
+    volumes:
+      - sender-cdr-db-data:/var/lib/postgresql/data
+    networks:
+      - sender
+
+  sender-cdr:
+    image: ehrbase/ehrbase:latest
+    container_name: sender-cdr
+    ports:
+      - "8081:8080"
+    environment:
+      - DB_URL=jdbc:postgresql://sender-cdr-db:5432/ehrbase
+      - DB_USER_ADMIN=ehrbase
+      - DB_PASS_ADMIN=ehrbase
+      - DB_USER=ehrbase_restricted
+      - DB_PASS=ehrbase_restricted
+      - SECURITY_AUTHTYPE=NONE
+      - ADMIN_API_ACTIVE=true
+    depends_on:
+      - sender-cdr-db
+    networks:
+      - sender
+      - receiver # because receiver will need to access it when fetching Composition
+
+  # Receiver FHIR Server (HAPI FHIR)
+  receiver-fhir:
+    image: hapiproject/hapi:latest
+    container_name: receiver-fhir
+    ports:
+      - "8082:8080"
+    environment:
+      - spring.datasource.url=jdbc:postgresql://hapi-postgres:5432/hapi
+      - spring.datasource.username=admin
+      - spring.datasource.password=admin
+      - spring.datasource.driverClassName=org.postgresql.Driver
+      - spring.jpa.properties.hibernate.dialect=ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgres94Dialect
+      - hapi.fhir.server_address=http://receiver-fhir:8080/fhir
+      - hapi.fhir.fhir_version=R4
+      - hapi.fhir.subscription.resthook_enabled=true
+      - hapi.fhir.subscription.websocket_enabled=false
+      - hapi.fhir.subscription.email_enabled=false
+      - hapi.fhir.allow_multiple_delete=true
+      - hapi.fhir.allow_external_references=true
+      - hapi.fhir.allow_cascading_deletes=true
+      - hapi.fhir.narrative_enabled=true
+      - hapi.fhir.mdm_enabled=false
+      - hapi.fhir.cors.allowed_origin=*
+      - hapi.fhir.auto_create_placeholder_reference_targets=true
+      - hapi.fhir.cr_enabled=false
+      - hapi.fhir.openapi_enabled=true
+    depends_on:
+      - hapi-postgres
+    networks:
+      - sender # because we need to access it when fetching Workflow task
+      - receiver
+
+  # for mcsd
+  receiver-knooppunt:
+    image: ghcr.io/nuts-foundation/nuts-knooppunt:main
+    ports:
+      - "9086:8080"
+      - "9087:8081"
+    volumes:
+      - ./knooppunt/knooppunt-receiver.yml:/app/config/knooppunt.yml
+    networks:
+      - receiver
+
+  # Receiver OpenFHIR
+  receiver-openfhir:
+    image: openfhir/openfhir:latest
+    container_name: receiver-openfhir
+    ports:
+      - "8083:8080"
+    environment:
+      - SPRING_DATA_MONGODB_URI=mongodb://admin:admin@mongodb:27017/openfhir?authSource=admin
+      - SPRING_DATA_MONGODB_DATABASE=openfhir
+      - DB_TYPE=mongo
+      - SERVER_ERROR_INCLUDE_STACKTRACE=never
+      - SERVER_ERROR_INCLUDE_MESSAGE=always
+      - SERVER_PORT=8080
+      - LICENSE=/app/openfhir-license.json
+      - BOOTSTRAP_DIR=/app/bootstrap
+      - BOOTSTRAP_RECURSIVELY_OPEN_DIRECTORIES=true
+    volumes:
+      - ./.secret/openfhir-license.json:/app/openfhir-license.json
+      - ./openfhir/:/app/bootstrap/
+    depends_on:
+      - mongodb
+    networks:
+      - receiver
+
+  demo-ehr:
+    build:
+      context: ./demo-ehr
+      dockerfile: Dockerfile
+    image: demo-ehr:latest
+    container_name: demo-ehr
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./demo-ehr/src:/app/src
+      - ./demo-ehr/public:/app/public
+    environment:
+      - CHOKIDAR_USEPOLLING=true  # For hot reload on some systems
+      - REACT_APP_SENDER_FHIR_BASE_URL=http://sender-fhir:8080/fhir
+      - REACT_APP_RECEIVER_FHIR_BASE_URL=http://receiver-fhir:8080/fhir
+      - REACT_APP_FHIR_MCSD_QUERY_BASE_URL=http://sender-fhir:8080/fhir
+      - REACT_APP_OPENEHR_BASE_URL=http://sender-cdr:8080
+    networks:
+      - sender
+      - receiver
+    stdin_open: true
+    tty: true
+
+networks:
+  sender:
+    driver: bridge
+  receiver:
+    driver: bridge
+
+volumes:
+  mongodb-data:
+  sender-cdr-db-data:
+  hapi-postgres-data:

@@ -1,0 +1,20 @@
+grammar: FHIRConnect/v0.0.1
+type: model
+metadata:
+  name: "openEHR-EHR-SECTION.adhoc.v1"
+  version: 0.0.1a # version of this particular mapping
+spec: # schema specific to the FHIRConnect v0.0.1 grammar
+  system: FHIR
+  version: R4
+  openEhrConfig:
+    archetype: "openEHR-EHR-SECTION.adhoc.v1"
+  fhirConfig:
+    structureDefinition: http://hl7.org/fhir/StructureDefinition/Consent
+
+mappings:
+  - name: "advanceInterventionDecisions"
+    with:
+      fhir: "$resource"
+      openehr: "$composition/content[openEHR-EHR-SECTION.adhoc.v1, 'Behandelaanwijzing']/items[openEHR-EHR-EVALUATION.advance_intervention_decisions.v1]"
+      type: "NONE"
+    slotArchetype: "openEHR-EHR-EVALUATION.advance_intervention_decisions.v1"
